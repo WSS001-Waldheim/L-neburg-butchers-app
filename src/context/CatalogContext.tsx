@@ -35,11 +35,13 @@ function newProductId(section: ProductSection, name: string): string {
     .replace(/^-|-$/g, '')
     .slice(0, 24);
   const prefix =
-    section === 'premium-vsp'
-      ? 'vsp'
-      : section === 'braai-boxes'
-        ? 'braai'
-        : 'sausage';
+    section === 'steaks'
+      ? 'steak'
+      : section === 'espetadas'
+        ? 'espetada'
+        : section === 'biltong'
+          ? 'biltong'
+          : 'other';
   return `${prefix}-${slug || 'item'}-${Date.now().toString(36).slice(-4)}`;
 }
 

@@ -14,9 +14,10 @@ import { colors } from '../../src/theme/colors';
 import { type } from '../../src/theme/typography';
 
 const SECTIONS: ProductSection[] = [
-  'premium-vsp',
-  'braai-boxes',
-  'sausages',
+  'steaks',
+  'espetadas',
+  'biltong',
+  'other',
 ];
 
 export default function AdminProductsScreen() {

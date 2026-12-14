@@ -28,7 +28,7 @@ export default function CartScreen() {
       <WoodBackground style={styles.empty}>
         <Text style={styles.emptyTitle}>Cart is empty</Text>
         <Text style={styles.emptyBody}>
-          Browse Premium VSP Steaks or Braai Boxes from the catalogue.
+          Browse steaks, espetadas, biltong, and patties from the catalogue.
         </Text>
         <PrimaryButton
           label="Back to catalogue"

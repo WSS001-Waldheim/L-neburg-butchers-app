@@ -86,7 +86,7 @@ Lüneburg Country Butchery — TestFlight build 1.0.0
 Contact: Karl@Wssfarming.co.za
 
 What to test:
-- Browse Premium VSP / Braai Boxes / Sausages
+- Browse Steaks / Espetadas / Biltong / Patties & Sosaties
 - Product detail + next-arrival when low stock
 - Cart → checkout (contact, POP selection, pack-check)
 - Place order with STUB payments (no live Apple Pay / Yoco charges)

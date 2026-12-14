@@ -23,9 +23,10 @@ import { colors } from '../src/theme/colors';
 import { type } from '../src/theme/typography';
 
 const SECTION_ORDER: ProductSection[] = [
-  'premium-vsp',
-  'braai-boxes',
-  'sausages',
+  'steaks',
+  'espetadas',
+  'biltong',
+  'other',
 ];
 
 export default function HomeScreen() {
@@ -77,7 +78,7 @@ export default function HomeScreen() {
             No Compromise on Quality
           </Animated.Text>
           <Text style={styles.heroLine}>
-            Premium steaks and braai packs from Ouderdom Farm.
+            Proudly Drakensberger beef from Ouderdom Farm.
           </Text>
           <View style={styles.ctaRow}>
             <Link href="/qr/LC-2026-0142" asChild>

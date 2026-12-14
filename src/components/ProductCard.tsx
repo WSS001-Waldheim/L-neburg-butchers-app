@@ -13,15 +13,21 @@ type Props = {
 };
 
 const CUT_TONES: Record<string, string> = {
-  ribeye: '#5C2E1F',
-  sirloin: '#6B3A28',
-  fillet: '#4A2A22',
+  tbone: '#5C2E1F',
+  porterhouse: '#6B3A28',
   rump: '#7A4030',
-  'braai-box': '#3D4A2E',
-  'braai-weekend': '#455232',
-  boerewors: '#5A3C28',
-  medwurst: '#4E3A2C',
-  bratwurst: '#554032',
+  ribeye: '#5C2E1F',
+  fillet: '#4A2A22',
+  club: '#6A4030',
+  minute: '#8A5040',
+  tomahawk: '#4E2A1C',
+  'fillet-net': '#3E241C',
+  patties: '#5A3C28',
+  sosaties: '#6B4428',
+  biltong: '#4E3A2C',
+  'espetada-beef': '#6B3A28',
+  'espetada-pork': '#8A5A48',
+  'espetada-chicken': '#A08060',
 };
 
 export function ProductCard({ product, index = 0 }: Props) {

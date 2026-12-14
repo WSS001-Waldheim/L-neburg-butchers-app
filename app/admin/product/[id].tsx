@@ -14,17 +14,15 @@ import { PrimaryButton } from '../../../src/components/PrimaryButton';
 import { WoodBackground } from '../../../src/components/WoodBackground';
 import { AdminSignIn, canAccessAdmin } from '../../../src/components/AdminSignIn';
 import { useCatalog } from '../../../src/context/CatalogContext';
-import { BATCHES } from '../../../src/data/seed';
+import { BATCHES, SECTION_META } from '../../../src/data/seed';
 import type { ProductSection } from '../../../src/data/types';
 import { getStockStatus } from '../../../src/data/types';
 import { colors } from '../../../src/theme/colors';
 import { type } from '../../../src/theme/typography';
 
-const SECTIONS: { id: ProductSection; label: string }[] = [
-  { id: 'premium-vsp', label: 'Premium VSP' },
-  { id: 'braai-boxes', label: 'Braai Boxes' },
-  { id: 'sausages', label: 'Sausages' },
-];
+const SECTIONS: { id: ProductSection; label: string }[] = (
+  ['steaks', 'espetadas', 'biltong', 'other'] as const
+).map((id) => ({ id, label: SECTION_META[id].title }));
 
 function centsFromRandInput(raw: string): number {
   const n = Number(String(raw).replace(/[^0-9.]/g, ''));
@@ -46,7 +44,7 @@ export default function AdminProductEditScreen() {
 
   const [name, setName] = useState(existing?.name ?? '');
   const [section, setSection] = useState<ProductSection>(
-    existing?.section ?? 'premium-vsp'
+    existing?.section ?? 'steaks'
   );
   const [description, setDescription] = useState(existing?.description ?? '');
   const [priceRand, setPriceRand] = useState(
@@ -213,7 +211,7 @@ export default function AdminProductEditScreen() {
           label="Photo swatch key"
           value={imageHint}
           onChangeText={setImageHint}
-          placeholder="ribeye / braai-box / medwurst"
+          placeholder="ribeye / espetada / biltong"
         />
         <Field
           label="Photo URL (optional)"

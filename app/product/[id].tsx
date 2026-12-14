@@ -7,7 +7,7 @@ import { StoreColumn } from '../../src/components/StoreColumn';
 import { WoodBackground } from '../../src/components/WoodBackground';
 import { useCart } from '../../src/context/CartContext';
 import { useCatalog } from '../../src/context/CatalogContext';
-import { getBatch } from '../../src/data/seed';
+import { getBatch, SECTION_META } from '../../src/data/seed';
 import { formatPrice, getStockStatus } from '../../src/data/types';
 import { colors } from '../../src/theme/colors';
 import { type } from '../../src/theme/typography';
@@ -67,13 +67,7 @@ export default function ProductDetailScreen() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.banner}>
           <Text style={styles.bannerHint}>{product.imageHint}</Text>
-          <Text style={styles.sectionTag}>
-            {product.section === 'premium-vsp'
-              ? 'Premium VSP'
-              : product.section === 'braai-boxes'
-                ? 'Braai Boxes'
-                : 'Sausages'}
-          </Text>
+          <Text style={styles.sectionTag}>{SECTION_META[product.section].title}</Text>
         </View>
 
         <Text style={styles.name}>{product.name}</Text>

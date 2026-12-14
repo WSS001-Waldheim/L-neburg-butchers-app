@@ -1,8 +1,8 @@
 import type { OrderPaymentFields } from '../payments/types';
 import type { PopFulfilmentStatus } from '../pop/types';
 
-/** Catalogue section — keep Premium VSP distinct from Braai Boxes. */
-export type ProductSection = 'premium-vsp' | 'braai-boxes' | 'sausages';
+/** Shop sections. Tabs run Steaks, Espetadas, Biltong, Patties & Sosaties. */
+export type ProductSection = 'steaks' | 'espetadas' | 'biltong' | 'other';
 
 export type StockStatus = 'in_stock' | 'low' | 'out_of_stock';
 

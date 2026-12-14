@@ -137,7 +137,7 @@ create table public.carcass_batches (
 create table public.products (
   id text primary key,
   name text not null,
-  category text not null check (category in ('premium-vsp', 'braai-boxes', 'sausages')),
+  category text not null check (category in ('steaks', 'biltong', 'espetadas', 'other')),
   description text not null,
   price_cents integer not null check (price_cents >= 0),
   pack_size text not null,
@@ -729,41 +729,59 @@ insert into public.carcass_batches (
   'batch-ox-198', 'ODB-198', 'LC-2026-0118', 'LC-2026-0118', 'Drakensberg',
   '2023-02-03', 'Ouderdom Farm, Lüneburg', '2026-08-15', '2026-08-19',
   'A quiet animal with strong frame — typical of our Drakensberg line. Grazed the same camps as his sire. We wait for the fat colour and size we want before we cut.',
-  'Used primarily for braai-box and sausage trim after premium steaks were pulled. Traceability still runs ear tag to carcass to pack QR.'
+  'Used after the steaks are cut. Traceability still runs ear tag to carcass to pack QR.'
 )
 on conflict do nothing;
 
 insert into public.products (
   id, name, category, description, price_cents, pack_size, weight_grams, cut_notes,
-  image_hint, stock_qty, low_stock_threshold, next_arrival_date, carcass_batch_id
+  image_hint, photo_url, stock_qty, low_stock_threshold, next_arrival_date, carcass_batch_id
 ) values
-('vsp-ribeye', 'Ribeye VSP', 'premium-vsp',
-  'C-grade ribeye from our own Drakensberg cattle. Vacuum skin packed — cut for size, yellow fat, and marbling.',
-  38900, 'per pack (~400g)', 400, 'Big steak size · yellow fat · marbling', 'ribeye', 6, 4, '2026-11-12T08:00:00+02:00', 'batch-ox-214'),
-('vsp-sirloin', 'Sirloin VSP', 'premium-vsp',
-  'Premium sirloin, VSP. Own cattle only — we do not buy in for this line.',
-  34900, 'per pack (~380g)', 380, 'Actual size on the pack · yellow fat', 'sirloin', 2, 4, '2026-11-12T08:00:00+02:00', 'batch-ox-214'),
-('vsp-fillet', 'Fillet VSP', 'premium-vsp',
-  'Fillet steaks in vacuum skin pack. Limited by carcass yield — when it is gone, the next date is on the listing.',
-  42900, 'per pack (~350g)', 350, 'Centre-cut · marbling where the animal gives it', 'fillet', 0, 3, '2026-11-18T08:00:00+02:00', 'batch-ox-214'),
-('vsp-rump', 'Rump VSP', 'premium-vsp',
-  'Rump steak, VSP. Same cattle, same yard, same cut discipline.',
-  29900, 'per pack (~400g)', 400, 'Large portion · yellow fat edge', 'rump', 11, 4, '2026-11-20T08:00:00+02:00', 'batch-ox-214'),
-('braai-family', 'Family Braai Box', 'braai-boxes',
-  'Mixed everyday cuts for the fire — chops, wors pieces, and braai steaks. Built for the existing customer base.',
-  65000, 'box (~2.5kg)', 2500, null, 'braai-box', 18, 5, '2026-11-08T08:00:00+02:00', 'batch-ox-198'),
-('braai-weekend', 'Weekend Braai Box', 'braai-boxes',
-  'Smaller mixed box for two to four. Honest country cuts, no fuss.',
-  42000, 'box (~1.5kg)', 1500, null, 'braai-weekend', 3, 5, '2026-11-08T08:00:00+02:00', 'batch-ox-198'),
-('braai-boere', 'Boerewors Braai Pack', 'braai-boxes',
-  'Traditional boerewors pack ready for the grid. Part of the everyday range.',
-  18900, '1kg', 1000, null, 'boerewors', 0, 6, '2026-11-05T08:00:00+02:00', 'batch-ox-198'),
-('sausage-medwurst', 'Medwurst', 'sausages',
-  'German-style Medwurst. Made in the butchery to the house recipe.',
-  16500, '500g', 500, null, 'medwurst', 14, 4, '2026-11-10T08:00:00+02:00', null),
-('sausage-bratwurst', 'Bratwurst', 'sausages',
-  'German-style Bratwurst for the pan or the fire.',
-  15500, '500g', 500, null, 'bratwurst', 1, 4, '2026-11-10T08:00:00+02:00', null)
+('steak-tbone', 'T-bone', 'steaks',
+  'C-grade T-bone. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  21000, '1 kg pack', 1000, null, 'tbone', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-porterhouse', 'Porterhouse', 'steaks',
+  'C-grade porterhouse. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  22000, '1 kg pack', 1000, null, 'porterhouse', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-rump', 'Rump', 'steaks',
+  'C-grade rump. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  26000, '1 kg pack', 1000, null, 'rump', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-ribeye', 'Ribeye', 'steaks',
+  'C-grade ribeye. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  29000, '1 kg pack', 1000, null, 'ribeye', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-fillet', 'Fillet', 'steaks',
+  'C-grade fillet. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  32000, '1 kg pack', 1000, null, 'fillet', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-club', 'Club steak', 'steaks',
+  'C-grade club steak. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  18000, '1 kg pack', 1000, null, 'club', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-minute', 'Minute steak', 'steaks',
+  'C-grade minute steak. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  18000, '1 kg pack', 1000, null, 'minute', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-tomahawk', 'Tomahawk', 'steaks',
+  'C-grade tomahawk. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  31000, '1 kg pack', 1000, null, 'tomahawk', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('steak-fillet-net-fat', 'Fillet in net fat', 'steaks',
+  'C-grade fillet wrapped in caul fat. Pasture-raised, matured Drakensberger from our own cattle. Vacuum packed.',
+  33000, '1 kg pack', 1000, 'Wrapped in caul fat', 'fillet-net', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('espetada-beef-rump', 'Beef rump espetada', 'espetadas',
+  'Beef rump on a skewer.',
+  16000, 'per pack', null, null, 'espetada-beef', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('espetada-pork', 'Pork espetada', 'espetadas',
+  'Pork on a skewer.',
+  11000, 'per pack', null, null, 'espetada-pork', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('espetada-chicken', 'Chicken espetada', 'espetadas',
+  'Chicken on a skewer.',
+  13000, 'per pack', null, null, 'espetada-chicken', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('biltong-beef', 'Beef biltong', 'biltong',
+  'Beef biltong from the butchery.',
+  35000, '1 kg', 1000, null, 'biltong', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('other-patties', 'Beef patties', 'other',
+  'Beef patties.',
+  17000, '1 kg pack', 1000, null, 'patties', null, 10, 3, '2027-01-15T08:00:00+02:00', null),
+('other-sosaties', 'Sosaties', 'other',
+  'Sosaties.',
+  21000, '1 kg pack', 1000, null, 'sosaties', null, 10, 3, '2027-01-15T08:00:00+02:00', null)
 on conflict do nothing;
 
 insert into public.pops (
@@ -805,14 +823,14 @@ insert into public.orders (
   'ord-demo-001', 'LC-261020-014', '2026-10-20T14:22:00+02:00',
   'Demo Customer', '+27 82 000 0000', 'demo@luneburg.example',
   'confirmed', 'packing', 'pop_collect', 'ultimate-outdoor-piet-retief',
-  94300, 'stub', 'paid', 94300,
+  46000, 'stub', 'paid', 46000,
   '2026-10-20T14:21:00+02:00', '2026-10-20T14:20:00+02:00', '2026-10-20T14:20:00+02:00'
 )
 on conflict do nothing;
 
 insert into public.order_items (order_id, product_id, product_name, quantity, unit_price_cents) values
-  ('ord-demo-001', 'vsp-ribeye', 'Ribeye VSP', 2, 38900),
-  ('ord-demo-001', 'sausage-medwurst', 'Medwurst', 1, 16500)
+  ('ord-demo-001', 'steak-ribeye', 'Ribeye', 1, 29000),
+  ('ord-demo-001', 'other-patties', 'Beef patties', 1, 17000)
 on conflict do nothing;
 
 insert into public.order_status_events (id, order_id, from_status, to_status, store_status, created_at, actor_role, note) values

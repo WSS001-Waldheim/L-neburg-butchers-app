@@ -27,7 +27,7 @@ export const PARTNER_BENEFITS_COPY: PartnerBenefitsCopy = {
   sectionTitle: 'Become a collection partner',
   headline: 'Host Lüneburg pickup at your store',
   intro:
-    'Join the Point of Pickup network. Customers order premium steaks and sausages in the app and collect from your location — you handle hand-over only.',
+    'Join the Point of Pickup network. Customers order steaks, espetadas, and biltong in the app and collect from your location — you handle hand-over only.',
   benefits: [
     {
       id: 'footfall',

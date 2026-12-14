@@ -1,6 +1,6 @@
 # Lüneburg web store
 
-Holiday orders open on the web in early December 2026. Customers along the Joburg – Piet Retief – Sodwana / Kosi Bay route order vacuum-skin steaks, pay with Yoco, and collect at an approved pickup point. The first live point is **Ultimate Outdoor, 18 Smit Street, Piet Retief**. The native App Store release follows at the end of January.
+Holiday orders open on the web in early December 2026. Customers along the Joburg – Piet Retief – Sodwana / Kosi Bay route order Drakensberger steaks, espetadas, and biltong, pay with Yoco, and collect at an approved pickup point. The first live point is **Ultimate Outdoor, 18 Smit Street, Piet Retief**. The native App Store release follows at the end of January.
 
 The same Expo app is the shop. With no Supabase keys it keeps using the in-memory catalogue in `src/data/seed.ts`, so the demo still runs. With `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` set, catalogue, pickup points, orders, and accounts come from Postgres.
 
@@ -27,7 +27,7 @@ Nothing here can charge a card or persist an order until the project, keys, and 
 
 | Item | Where it goes | Notes |
 | --- | --- | --- |
-| Supabase project `hnhmfnundobuarvfbaae` | Already created (eu-central-1) | For a new database, paste `supabase/setup.sql`. For this hosted project, run `supabase/migrations/20261117140000_guest_checkout.sql` instead. |
+| Supabase project `hnhmfnundobuarvfbaae` | Already created (eu-central-1) | For a new database, paste `supabase/setup.sql`. On the hosted project, run the migrations named below. Do not paste `setup.sql` again. |
 | `EXPO_PUBLIC_SUPABASE_URL` | Vercel | `https://hnhmfnundobuarvfbaae.supabase.co` |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | Vercel | Publishable anon key. Not the service role. |
 | `EXPO_PUBLIC_YOCO_PUBLIC_KEY` | Vercel | The `YOCO_PUBLIC_KEY` value. Start with `pk_test_…`. |
@@ -57,11 +57,15 @@ npx supabase functions deploy yoco-webhook
 
 ### What to run on the hosted database
 
-The shop project is already past `supabase/setup.sql`. Do **not** paste `setup.sql` again. In the SQL editor, run the whole of:
+The shop project is already past `supabase/setup.sql`. Do **not** paste `setup.sql` again.
 
-`supabase/migrations/20261117140000_guest_checkout.sql`
+If `supabase/migrations/20261117140000_guest_checkout.sql` is not on the database yet, run that file first. Then run:
 
-That file:
+`supabase/migrations/20261214120000_real_price_list.sql`
+
+That file replaces the sample catalogue with the 15-item price list (Steaks, Espetadas, Biltong, Patties & Sosaties), removes the seeded demo order, and changes the product category check. Real order lines are kept: `order_items.product_id` is not a foreign key. No Edge Function needs a redeploy for this change. Running the file again sets those 15 products' stock back to 10.
+
+The earlier guest-checkout migration, if it is not on the database yet, also:
 
 - adds `orders.guest_token_hash` and `orders.client_request_id`
 - adds `order_by_guest_token(text)` for anon and authenticated, and does not grant anon `select` on `orders`
@@ -69,13 +73,7 @@ That file:
 - removes the Buddhawurst product
 - updates pickup-point collection instructions
 
-Then redeploy the checkout function so guest orders are created server-side:
-
-```bash
-npx supabase functions deploy create-checkout
-```
-
-`yoco-webhook` does not need a redeploy for this change. `mark_order_paid` already updates by order id and does not require `customer_id`, so a guest order is marked paid the same way.
+Redeploy `create-checkout` only if that guest-checkout function has not been deployed yet. The price-list migration does not change any Edge Function. `yoco-webhook` does not need a redeploy. `mark_order_paid` already updates by order id and does not require `customer_id`, so a guest order is marked paid the same way.
 
 With the CLI, `npx supabase db push` applies the new migration instead of pasting it.
 
